@@ -5,6 +5,8 @@ description: Who runs Root Cause Media and what you will find here.
 ---
 Root Cause Media publishes deals, product reviews, handpicked lists, articles and videos. Each one says why we think something is worth buying, or why it isn't.
 
+We also run [LootPulse]({{ site.telegram_url }}), a Telegram channel for price drops.
+
 {% if site.contact_email != "" %}
 ## Contact
 
