@@ -1,0 +1,10 @@
+---
+layout: section
+title: Deals
+permalink: /deals/
+description: Current deals, each with the price, the date we checked it and the reason it is worth a look.
+intro: Each deal shows the price, the day we checked it and why we think it's a good one.
+---
+{% assign deals = site.deals | sort: "date" | reverse %}
+{% if deals.size > 0 %}<ul class="deals">{% for d in deals %}{% include deal-row.html deal=d %}{% endfor %}</ul>
+{% else %}<p class="empty">No deals right now. The <a href="{{ '/picks/' | relative_url }}">picks</a> list products we like at their usual price.</p>{% endif %}

@@ -1,0 +1,68 @@
+# Site settings. Edit the words on the right of each colon, keep the quotes.
+# After you save this file, the site takes a few minutes to update.
+
+title: "Root Cause Media"
+tagline: "Every pick comes with a reason"
+description: "Deals, product reviews, short lists, articles and videos from Root Cause Media, each with a plain reason it is worth your money."
+
+# Shown on the About page and in the footer. Leave "" to hide.
+contact_email: ""
+youtube_url: ""
+instagram_url: ""
+telegram_url: ""
+
+# Change to true once Amazon accepts you as an Associate.
+# It adds the sentence Amazon requires to the bottom of every page.
+amazon_associate: false
+
+# ----- Technical settings. You should not need to change anything below. -----
+
+url: "https://rootcausemedia.in"
+baseurl: ""
+lang: en-IN
+timezone: Asia/Kolkata
+permalink: /blog/:title/
+future: true   # an entry dated tomorrow by mistake still appears
+
+collections:
+  deals:
+    output: true
+    permalink: /deals/:title/
+  reviews:
+    output: true
+    permalink: /reviews/:title/
+  picks:
+    output: true
+    permalink: /picks/:title/
+  videos:
+    output: true
+    permalink: /videos/:title/
+
+defaults:
+  - scope: { path: "", type: pages }
+    values: { layout: page }
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: deals }
+    values: { layout: deal }
+  - scope: { path: "", type: reviews }
+    values: { layout: review }
+  - scope: { path: "", type: picks }
+    values: { layout: pick }
+  - scope: { path: "", type: videos }
+    values: { layout: video }
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  collections:
+    deals:
+      path: /feed/deals.xml
+    reviews:
+      path: /feed/reviews.xml
+
+exclude:
+  - README.md

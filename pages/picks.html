@@ -1,0 +1,10 @@
+---
+layout: section
+title: Picks
+permalink: /picks/
+description: Short, handpicked lists of products and deals, each built around one need.
+intro: Short lists we put together by hand, each for one need or budget.
+---
+{% assign items = site.picks | sort: "date" | reverse %}
+{% if items.size > 0 %}<ul class="rows rows-wide">{% for p in items %}{% include text-row.html entry=p line=p.why %}{% endfor %}</ul>
+{% else %}<p class="empty">The first list is on its way. Until then, see the <a href="{{ '/deals/' | relative_url }}">latest deals</a>.</p>{% endif %}

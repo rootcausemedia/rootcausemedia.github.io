@@ -1,0 +1,14 @@
+<header class="site-header">
+  <a class="wordmark" href="{{ '/' | relative_url }}">
+    <svg viewBox="0 0 40 28" width="40" height="28" aria-hidden="true"><path d="M2 14H30M8 3l6 11M18 3l6 11M8 25l6-11M18 25l6-11" fill="none" stroke="currentColor" stroke-width="3"/><path d="M29 6l10 8-10 8z" fill="currentColor"/></svg>
+    <span>{{ site.title }}</span>
+  </a>
+  <nav aria-label="Main">
+    <ul>
+      {% assign links = "Deals:/deals/,Reviews:/reviews/,Picks:/picks/,Blog:/blog/,Videos:/videos/,About:/about/" | split: "," %}
+      {% for link in links %}{% assign l = link | split: ":" %}
+      <li><a href="{{ l[1] | relative_url }}"{% if page.url contains l[1] %} aria-current="{% if page.url == l[1] %}page{% else %}true{% endif %}"{% endif %}>{{ l[0] }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+</header>

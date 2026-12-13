@@ -1,0 +1,16 @@
+{%- comment -%} Amazon only allows prices supplied by its own links or API, so a hand-typed Amazon price is never shown. {%- endcomment -%}
+{%- assign pr_item = include.item -%}
+{%- assign pr_store = pr_item.store | downcase -%}
+{%- if pr_item.price and pr_item.price != "" -%}{%- assign pr_typed = true -%}{%- else -%}{%- assign pr_typed = false -%}{%- endif -%}
+{%- if pr_store contains "amazon" or pr_typed == false -%}
+{%- if pr_item.link -%}<span class="price price-live">See today's price</span>{%- endif -%}
+{%- else -%}
+<span class="price">{% include inr.html amount=pr_item.price %}</span>
+{%- if pr_item.mrp -%}
+{%- assign pr_now = pr_item.price | remove: "," | remove: "₹" | plus: 0 -%}
+{%- assign pr_mrp = pr_item.mrp | remove: "," | remove: "₹" | plus: 0 -%}
+{%- if pr_mrp > pr_now -%}
+{%- assign pr_off = pr_mrp | minus: pr_now | times: 100 | divided_by: pr_mrp -%}
+<span class="was"><span class="vh">MRP </span><s>{% include inr.html amount=pr_item.mrp %}</s> {{ pr_off }}% off</span>
+{%- endif -%}{%- endif -%}
+{%- endif -%}

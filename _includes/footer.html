@@ -1,0 +1,14 @@
+<footer class="site-footer">
+  <p>Some links on this site are affiliate links. If you buy through one, we may earn a commission, and you pay the same price. <a href="{{ '/disclosure/' | relative_url }}">How we make money</a></p>
+  {% if site.amazon_associate %}<p>As an Amazon Associate I earn from qualifying purchases.</p>{% endif %}
+  <ul>
+    <li><a href="{{ '/about/' | relative_url }}">About</a></li>
+    <li><a href="{{ '/disclosure/' | relative_url }}">Disclosure</a></li>
+    <li><a href="{{ '/privacy/' | relative_url }}">Privacy</a></li>
+    {% if site.youtube_url != "" %}<li><a href="{{ site.youtube_url }}">YouTube</a></li>{% endif %}
+    {% if site.instagram_url != "" %}<li><a href="{{ site.instagram_url }}">Instagram</a></li>{% endif %}
+    {% if site.telegram_url != "" %}<li><a href="{{ site.telegram_url }}">Telegram</a></li>{% endif %}
+    {% if site.contact_email != "" %}<li><a href="mailto:{{ site.contact_email }}">Email us</a></li>{% endif %}
+  </ul>
+  <p>© {{ site.time | date: "%Y" }} {{ site.title }}</p>
+</footer>

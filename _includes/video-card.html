@@ -1,0 +1,9 @@
+{%- assign card = include.video -%}
+{%- capture yt -%}{% include youtube-id.html link=card.youtube %}{%- endcapture -%}
+<li class="video-card">
+  <a href="{{ card.url | relative_url }}">
+    {% if yt != "" %}<img src="https://i.ytimg.com/vi/{{ yt }}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">{% else %}<span class="video-blank" aria-hidden="true"></span>{% endif %}
+    <h3>{{ card.title }}</h3>
+  </a>
+  <p>{{ card.why }}</p>
+</li>

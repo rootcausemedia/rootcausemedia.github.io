@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<article class="article"{% if page.ends %} data-ends="{{ page.ends | date: '%Y-%m-%d' }}"{% endif %}{% if page.ended %} data-ended{% endif %}>
+  {% include sample-note.html %}
+  <h1>{{ page.title }}</h1>
+  <p class="why">{{ page.why }}</p>
+  <p class="status-line">This deal has ended. The price at the store is probably different now.</p>
+  {% include figure.html %}
+  <div class="offer">
+    <div class="deal-price">{% include price.html item=page %}</div>
+    {% if page.code %}<p>Use code <strong class="code">{{ page.code }}</strong></p>{% endif %}
+    {% include buy.html link=page.link store=page.store affiliate=page.affiliate %}
+    <p class="meta">Checked {{ page.date | date: "%-d %B %Y" }}.{% if page.ends %} Ends {{ page.ends | date: "%-d %B %Y" }}.{% endif %} Prices change, so confirm at the store before you pay.</p>
+  </div>
+  <div class="prose">{{ content }}</div>
+  <p class="back"><a href="{{ '/deals/' | relative_url }}">All deals</a></p>
+</article>

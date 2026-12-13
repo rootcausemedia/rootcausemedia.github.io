@@ -1,0 +1,9 @@
+---
+layout: section
+title: Blog
+permalink: /blog/
+description: Articles that explain how products, prices and offers work.
+intro: How products, prices and offers work, explained simply.
+---
+{% if site.posts.size > 0 %}<ul class="rows rows-wide">{% for p in site.posts %}{% include text-row.html entry=p line=p.why %}{% endfor %}</ul>
+{% else %}<p class="empty">The first article is on its way. Until then, see the <a href="{{ '/reviews/' | relative_url }}">reviews</a>.</p>{% endif %}

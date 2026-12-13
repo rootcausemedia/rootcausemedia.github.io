@@ -1,0 +1,17 @@
+{%- comment -%} Writes rupees with Indian commas: 149999 becomes ₹1,49,999 {%- endcomment -%}
+{%- assign inr_n = include.amount | remove: "," | remove: "₹" | strip | plus: 0 | round | append: "" -%}
+{%- if inr_n.size <= 3 -%}₹{{ inr_n }}{%- else -%}
+{%- assign inr_cut = inr_n.size | minus: 3 -%}
+{%- assign inr_out = inr_n | slice: inr_cut, 3 -%}
+{%- assign inr_rest = inr_n | slice: 0, inr_cut -%}
+{%- for inr_i in (1..6) -%}
+{%- if inr_rest.size > 2 -%}
+{%- assign inr_c = inr_rest.size | minus: 2 -%}
+{%- assign inr_pair = inr_rest | slice: inr_c, 2 -%}
+{%- assign inr_out = inr_pair | append: "," | append: inr_out -%}
+{%- assign inr_rest = inr_rest | slice: 0, inr_c -%}
+{%- elsif inr_rest.size > 0 -%}
+{%- assign inr_out = inr_rest | append: "," | append: inr_out -%}
+{%- assign inr_rest = "" -%}
+{%- endif -%}
+{%- endfor -%}₹{{ inr_out }}{%- endif -%}

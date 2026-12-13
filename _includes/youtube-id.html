@@ -1,0 +1,6 @@
+{%- assign yt_link = include.link | append: "" | strip -%}
+{%- if yt_link contains "v=" -%}{%- assign yt_link = yt_link | split: "v=" | last -%}
+{%- elsif yt_link contains "youtu.be/" -%}{%- assign yt_link = yt_link | split: "youtu.be/" | last -%}
+{%- elsif yt_link contains "/shorts/" -%}{%- assign yt_link = yt_link | split: "/shorts/" | last -%}
+{%- elsif yt_link contains "/embed/" -%}{%- assign yt_link = yt_link | split: "/embed/" | last -%}{%- endif -%}
+{{- yt_link | split: "&" | first | split: "?" | first -}}

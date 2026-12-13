@@ -1,0 +1,6 @@
+{% if include.link and include.link != "" %}
+<p class="buy">
+  <a class="button" href="{{ include.link }}" rel="{% if include.affiliate %}sponsored {% endif %}nofollow noopener" target="_blank">{% if include.store %}Check it on {{ include.store }}{% else %}Check it at the store{% endif %}<span class="vh"> (opens in a new tab)</span></a>
+  {% if include.affiliate %}<span class="aff">Affiliate link: we may earn a commission if you buy.</span>{% endif %}
+</p>
+{% endif %}

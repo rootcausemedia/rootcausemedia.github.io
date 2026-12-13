@@ -1,0 +1,23 @@
+---
+layout: default
+---
+<article class="article">
+  {% include sample-note.html %}
+  <h1>{{ page.title }}</h1>
+  <p class="why">{{ page.why }}</p>
+  <p class="meta">Updated {{ page.date | date: "%-d %B %Y" }}</p>
+  {% include figure.html %}
+  <div class="prose">{{ content }}</div>
+  <ul class="products">
+    {% for p in page.products %}
+    <li>
+      <h2>{{ p.name }}</h2>
+      <p>{{ p.why }}</p>
+      <div class="deal-price">{% include price.html item=p %}</div>
+      {% if p.read_more %}<p><a href="{{ p.read_more | relative_url }}">Read more about it</a></p>{% endif %}
+      {% include buy.html link=p.link store=p.store affiliate=p.affiliate %}
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="back"><a href="{{ '/picks/' | relative_url }}">All picks</a></p>
+</article>

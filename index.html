@@ -1,0 +1,63 @@
+---
+layout: default
+---
+<section class="hero">
+  <h1>{{ site.tagline }}</h1>
+  <p class="hero-intro">We find deals, review products and say plainly why one is worth your money, or why it isn't.</p>
+  <nav class="fishbone" aria-label="What goes into a good buy">
+    <ul>
+      <li><a href="{{ '/deals/' | relative_url }}">Deals</a><span>Is the price really low?</span></li>
+      <li><a href="{{ '/reviews/' | relative_url }}">Reviews</a><span>What is it like to use?</span></li>
+      <li><a href="{{ '/picks/' | relative_url }}">Picks</a><span>Which one suits your need?</span></li>
+      <li><a href="{{ '/blog/' | relative_url }}">Blog</a><span>How does it work?</span></li>
+      <li><a href="{{ '/videos/' | relative_url }}">Videos</a><span>Can you show me?</span></li>
+    </ul>
+    <p class="fish-head">A good buy</p>
+  </nav>
+</section>
+
+{% assign deals = site.deals | sort: "date" | reverse %}
+{% if deals.size > 0 %}
+<section class="band">
+  <h2>Latest deals</h2>
+  <ul class="deals">{% for d in deals limit: 4 %}{% include deal-row.html deal=d %}{% endfor %}</ul>
+  <p class="more"><a href="{{ '/deals/' | relative_url }}">See all deals</a></p>
+</section>
+{% endif %}
+
+{% assign reviews = site.reviews | sort: "date" | reverse %}
+{% assign picks = site.picks | sort: "date" | reverse %}
+<div class="band pair">
+  {% if reviews.size > 0 %}
+  <section>
+    <h2>Reviews</h2>
+    <ul class="rows">{% for r in reviews limit: 3 %}{% include text-row.html entry=r line=r.why %}{% endfor %}</ul>
+    <p class="more"><a href="{{ '/reviews/' | relative_url }}">See all reviews</a></p>
+  </section>
+  {% endif %}
+  {% if picks.size > 0 %}
+  <section>
+    <h2>Picks</h2>
+    <ul class="rows">{% for p in picks limit: 3 %}{% include text-row.html entry=p line=p.why %}{% endfor %}</ul>
+    <p class="more"><a href="{{ '/picks/' | relative_url }}">See all picks</a></p>
+  </section>
+  {% endif %}
+</div>
+
+{% assign videos = site.videos | sort: "date" | reverse %}
+<div class="band pair">
+  {% if site.posts.size > 0 %}
+  <section>
+    <h2>From the blog</h2>
+    <ul class="rows">{% for p in site.posts limit: 3 %}{% include text-row.html entry=p line=p.why %}{% endfor %}</ul>
+    <p class="more"><a href="{{ '/blog/' | relative_url }}">See all articles</a></p>
+  </section>
+  {% endif %}
+  {% if videos.size > 0 %}
+  <section>
+    <h2>Videos</h2>
+    <ul class="videos videos-one">{% for v in videos limit: 1 %}{% include video-card.html video=v %}{% endfor %}</ul>
+    <p class="more"><a href="{{ '/videos/' | relative_url }}">See all videos</a></p>
+  </section>
+  {% endif %}
+</div>

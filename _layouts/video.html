@@ -1,0 +1,17 @@
+---
+layout: default
+---
+{% capture yt %}{% include youtube-id.html link=page.youtube %}{% endcapture %}
+<article class="article">
+  {% include sample-note.html %}
+  <h1>{{ page.title }}</h1>
+  <p class="why">{{ page.why }}</p>
+  {% if yt != "" %}
+  <div class="player{% if page.vertical %} player-vertical{% endif %}"><iframe src="https://www.youtube-nocookie.com/embed/{{ yt }}" title="{{ page.title | escape }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+  {% else %}
+  <p class="player player-blank">The video appears here once you add its YouTube link.</p>
+  {% endif %}
+  <p class="meta">{{ page.date | date: "%-d %B %Y" }}</p>
+  <div class="prose">{{ content }}</div>
+  <p class="back"><a href="{{ '/videos/' | relative_url }}">All videos</a></p>
+</article>

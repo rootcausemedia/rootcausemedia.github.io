@@ -1,0 +1,9 @@
+{%- assign row = include.deal -%}
+<li class="deal"{% if row.ends %} data-ends="{{ row.ends | date: '%Y-%m-%d' }}"{% endif %}{% if row.ended %} data-ended{% endif %}>
+  <div class="deal-price">{% include price.html item=row %}</div>
+  <div class="deal-body">
+    <h3><a href="{{ row.url | relative_url }}">{{ row.title }}</a></h3>
+    <p>{{ row.why }}</p>
+    <p class="meta"><span class="status">Ended</span> {{ row.store }}, checked {{ row.date | date: "%-d %B %Y" }}</p>
+  </div>
+</li>

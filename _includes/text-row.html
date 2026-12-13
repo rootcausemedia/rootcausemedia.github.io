@@ -1,0 +1,6 @@
+{%- assign entry = include.entry -%}
+<li>
+  <h3><a href="{{ entry.url | relative_url }}">{{ entry.title }}</a></h3>
+  <p>{{ include.line }}</p>
+  <p class="meta">{{ entry.date | date: "%-d %B %Y" }}</p>
+</li>
