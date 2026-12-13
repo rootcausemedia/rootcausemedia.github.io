@@ -7,4 +7,4 @@ intro: Vlogs and product videos, so you can see things in use.
 ---
 {% assign items = site.videos | sort: "date" | reverse %}
 {% if items.size > 0 %}<ul class="videos">{% for v in items %}{% include video-card.html video=v %}{% endfor %}</ul>
-{% else %}<p class="empty">The first video is on its way. Until then, read the <a href="{{ '/reviews/' | relative_url }}">reviews</a>.</p>{% endif %}
+{% else %}<p class="empty">The first video is on its way. Until then, read the <a href="{{ '/blog/' | relative_url }}">blog</a>.</p>{% endif %}
